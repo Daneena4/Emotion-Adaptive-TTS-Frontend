@@ -23,13 +23,21 @@ export async function apiFetch(
 ): Promise<Response> {
     const { user, refreshAccessToken, logout } = useAuthStore.getState()
 
+    // Bypass Next.js proxy in development for long-running endpoints to prevent 500/504 timeouts
+    let finalInput = input
+    if (typeof input === "string" && input.startsWith("/api/")) {
+        if (process.env.NODE_ENV === "development") {
+            finalInput = "http://localhost:8000" + input.replace("/api", "")
+        }
+    }
+
     // Inject auth header
     const headers = new Headers(init.headers)
     if (user?.accessToken) {
         headers.set("Authorization", `Bearer ${user.accessToken}`)
     }
 
-    const response = await fetch(input, { ...init, headers, credentials: "include" })
+    const response = await fetch(finalInput, { ...init, headers, credentials: "include" })
 
     if (response.status !== 401) {
         return response
@@ -47,7 +55,7 @@ export async function apiFetch(
                 }
                 const retryHeaders = new Headers(init.headers)
                 retryHeaders.set("Authorization", `Bearer ${newToken}`)
-                resolve(fetch(input, { ...init, headers: retryHeaders, credentials: "include" }))
+                resolve(fetch(finalInput, { ...init, headers: retryHeaders, credentials: "include" }))
             })
         })
     }
@@ -68,7 +76,7 @@ export async function apiFetch(
         // Retry the original request with the new token
         const retryHeaders = new Headers(init.headers)
         retryHeaders.set("Authorization", `Bearer ${newToken}`)
-        return fetch(input, { ...init, headers: retryHeaders, credentials: "include" })
+        return fetch(finalInput, { ...init, headers: retryHeaders, credentials: "include" })
     } catch (err) {
         resolveQueue(null)
         logout()
