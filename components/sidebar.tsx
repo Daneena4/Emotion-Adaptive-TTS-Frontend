@@ -29,6 +29,8 @@ import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 import { useAuthStore } from "@/store/use-auth-store";
 
+const ADMIN_EMAIL = "maigidajehidaya@gmail.com";
+
 export function Sidebar() {
   const {
     chats,
@@ -97,7 +99,7 @@ export function Sidebar() {
 
         {/* Analytics Link - Quick Access */}
 
-        {user?.email === "maigidajehidaya@gmail.com" && (
+        {user?.email === ADMIN_EMAIL && (
           <div className={cn("border-b p-2", collapsed && "hidden md:block")}>
             <Link href="/analytics">
               <Button
