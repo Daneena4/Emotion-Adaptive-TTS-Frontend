@@ -233,7 +233,7 @@ export function AuthDialog() {
             </Button>
             */}
             {/* Microsoft — commented out until configured */}
-            <Button
+            {/* <Button
               variant="outline"
               className="w-full justify-center gap-3 border-border/40 bg-transparent py-6 text-base font-normal hover:bg-white/5"
               onClick={handleMicrosoftLogin}
@@ -250,7 +250,7 @@ export function AuthDialog() {
                 </svg>
               )}
               Continue with Microsoft
-            </Button>
+            </Button> */}
 
             {/* <Button
               variant="outline"
