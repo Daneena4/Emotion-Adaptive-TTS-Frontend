@@ -11,10 +11,10 @@ const _geistMono = Geist_Mono({ subsets: ["latin"] });
 export const metadata: Metadata = {
   title: "EA-TTS - Emotion-Adaptive Text-to-Speech",
   description: "Convert text to emotionally expressive speech using AI",
-  generator: "v0.app",
+
   icons: {
-    icon: "/classic-studio-microphone.png",
-    apple: "/classic-studio-microphone.png",
+    icon: "/icon.jpeg",
+    apple: "/icon.jpeg",
   },
 };
 
