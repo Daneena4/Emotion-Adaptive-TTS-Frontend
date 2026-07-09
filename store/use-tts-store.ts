@@ -61,7 +61,6 @@ export const useTTSStore = create<TTSStore>()(
       isSidebarOpen: true,
       aiModel: {
         emotionModel: "BERT (GoEmotions Fine-Tuned)",
-        // speechModel: "FastSpeech 2 + HiFi-GAN",
         speechModel: "XTTS-v2",
       },
       isZenMode: false,
