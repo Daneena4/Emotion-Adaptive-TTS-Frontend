@@ -60,7 +60,8 @@ export function ModelSelector({ open, onOpenChange }: ModelSelectorProps) {
                   Speech Synthesis Model
                 </h3>
                 <p className="text-sm text-muted-foreground">
-                  {aiModel.speechModel}
+                  {/* {aiModel.speechModel} */}
+                  XTTS-V2
                 </p>
                 <p className="text-xs text-muted-foreground">
                   End-to-end neural voice cloning model conditioned on
